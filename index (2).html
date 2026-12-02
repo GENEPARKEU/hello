@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="대학생 박유진의 포트폴리오">
+<title>박유진 포트폴리오</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#17191d; --panel:#202329; --line:#353942;
+  --green:#14503c; --green-neon:#5ee6a8;
+  --purple:#3d2459; --purple-neon:#c08cff;
+  --text:#eef0f3; --muted:#b3b8c2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:84px}
+body{
+  background:var(--bg);color:var(--text);line-height:1.7;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green-neon);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* 상단 */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:64px;position:relative}
+.logo{font-weight:800;text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{text-decoration:none;color:var(--muted);display:block;padding:6px 0}
+nav a:hover{color:var(--green-neon)}
+.menu-btn{display:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 14px}
+
+/* 소개 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:64px}
+.hero .eyebrow{color:var(--green-neon);font-weight:700;font-size:.9rem}
+h1{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.3;margin:10px 0 18px}
+.hero p{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 18px;text-decoration:none;font-weight:700}
+.btn.primary{background:var(--green);border-color:var(--green-neon)}
+.btn:hover{border-color:var(--purple-neon)}
+.btn:disabled{opacity:.65;cursor:default;border-color:var(--line)}
+
+/* 작업실 */
+figure{min-width:0}
+.scene-stage{padding:28px 22px;overflow:hidden;overflow:clip;perspective:900px}
+.scene-motion{pointer-events:none;transform-style:preserve-3d}
+.scene-motion svg{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 12px 18px rgba(0,0,0,.45)}
+figcaption{padding:0 22px;color:var(--muted);font-size:.92rem}
+.motion-controls{padding:14px 22px 0}
+
+/* 공통 섹션 */
+section.block{padding-block:60px;border-top:1px solid var(--line)}
+h2{font-size:1.6rem;margin-bottom:24px}
+h3{font-size:1.1rem;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card p,.card li{color:var(--muted)}
+.card ul,dialog ul{padding-left:18px}
+.project{display:flex;flex-direction:column;border-top:4px solid var(--green)}
+.project:nth-child(2){border-top-color:var(--purple-neon)}
+.project .btn{margin-top:auto;align-self:flex-start}
+.project p{margin-bottom:18px}
+.tag{font-size:.8rem;color:var(--purple-neon);font-weight:700}
+.timeline{list-style:none;border-left:2px solid var(--green);padding-left:22px}
+.timeline li{margin-bottom:22px}
+.year{color:var(--purple-neon);font-size:1.3rem;margin:12px 0}
+.timeline time{display:block;color:var(--green-neon);font-weight:700;font-size:.9rem}
+.contact{background:linear-gradient(135deg,var(--green),var(--purple));border-radius:18px;padding:30px}
+.contact a{font-weight:800;font-size:1.2rem}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.85rem;text-align:center}
+
+/* 상세보기 */
+dialog{margin:auto;width:min(560px,100% - 32px);max-height:85vh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--purple-neon);border-radius:16px;padding:28px}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h4{color:var(--green-neon);margin:16px 0 4px}
+dialog .btn{margin-top:22px}
+
+@media (max-width:820px){
+  .menu-btn{display:none}
+  .js .menu-btn{display:block}
+  .js nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:0 0 12px 12px;padding:10px 20px}
+  .js nav.open{display:block}
+  .js nav ul{flex-direction:column;gap:4px}
+  html:not(.js) .bar{flex-wrap:wrap}
+  html:not(.js) nav ul{flex-wrap:wrap;gap:14px}
+  .hero{grid-template-columns:minmax(0,1fr);padding-block:40px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .scene-stage{padding:28px 14px}
+  figcaption,.motion-controls{padding-inline:14px}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#about">박유진 · 포트폴리오</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">메뉴</button>
+    <nav id="menu" aria-label="주 메뉴">
+      <ul>
+        <li><a href="#about">소개</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#skills">역량</a></li>
+        <li><a href="#activities">활동기록</a></li>
+        <li><a href="#contact">연락처</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="about" class="wrap hero">
+    <div>
+      <p class="eyebrow">인천국제공항공사 지원</p>
+      <h1>사람을 잇고 기획해,<br>더 편한 공항을 고민합니다</h1>
+      <p>안녕하세요. 가톨릭대학교 경영학과에 재학 중인 <strong>대학생 박유진</strong>입니다. 동아리와 포럼, 매장에서 사람들과 함께 일하며 필요한 것을 살피고 실행할 수 있는 계획으로 만드는 일을 좋아합니다.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">프로젝트 보기</a>
+        <a class="btn" href="#contact">연락하기</a>
+      </div>
+    </div>
+
+    <figure>
+      <div class="scene-stage">
+        <div class="scene-motion">
+          <svg viewBox="0 0 600 440" role="img" aria-labelledby="sceneTitle sceneDesc">
+            <title id="sceneTitle">네온사인이 있는 작업실</title>
+            <desc id="sceneDesc">초록색과 보라색 네온 조명 아래 넓은 책상 위에 듀얼모니터, 노트, 펜이 놓여 있습니다.</desc>
+            <defs>
+              <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#173a30"/><stop offset=".5" stop-color="#202329"/><stop offset="1" stop-color="#34214c"/>
+              </linearGradient>
+              <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4a4e59"/><stop offset="1" stop-color="#6a6f7c"/>
+              </linearGradient>
+              <linearGradient id="screenG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#14503c"/><stop offset="1" stop-color="#0f1b1b"/>
+              </linearGradient>
+              <linearGradient id="screenP" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4b2b70"/><stop offset="1" stop-color="#17121f"/>
+              </linearGradient>
+              <filter id="glow" x="-40%" y="-80%" width="180%" height="260%">
+                <feGaussianBlur stdDeviation="5" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="soft" x="-30%" y="-30%" width="160%" height="180%">
+                <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity=".45"/>
+              </filter>
+            </defs>
+
+            <rect width="600" height="440" rx="22" fill="url(#wall)"/>
+            <rect y="350" width="600" height="68" fill="#17191d" opacity=".7"/>
+
+            <!-- 네온사인 -->
+            <g filter="url(#glow)" fill="none" stroke-width="4" stroke-linecap="round">
+              <rect x="190" y="34" width="220" height="62" rx="16" stroke="#5ee6a8"/>
+              <path d="M40 120V50H130" stroke="#c08cff"/>
+              <path d="M560 120V50H470" stroke="#5ee6a8"/>
+              <text x="300" y="74" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3" fill="#e4d0ff" stroke="none">WORK ROOM</text>
+            </g>
+
+            <!-- 책상 다리 -->
+            <g fill="#2b2e36">
+              <path d="M70 342h22l-6 82H76z"/><path d="M508 342h22l-6 82h-10z"/>
+            </g>
+
+            <!-- 넓은 책상 -->
+            <g filter="url(#soft)">
+              <path d="M70 262H530L580 336H20z" fill="url(#deskTop)"/>
+              <path d="M20 336H580v16q0 6-6 6H26q-6 0-6-6z" fill="#3a3e48"/>
+            </g>
+
+            <!-- 왼쪽 모니터 -->
+            <g filter="url(#soft)">
+              <path d="M188 250h24l6 38h-36z" fill="#555a66"/>
+              <ellipse cx="200" cy="290" rx="44" ry="8" fill="#444853"/>
+              <path d="M96 128L296 140V258L96 264Z" fill="#101216" stroke="#555a66" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M106 139L286 149V249L106 253Z" fill="url(#screenG)"/>
+              <g fill="#5ee6a8">
+                <rect x="124" y="214" width="18" height="24" rx="3"/><rect x="152" y="198" width="18" height="40" rx="3"/>
+                <rect x="180" y="206" width="18" height="32" rx="3"/><rect x="208" y="180" width="18" height="58" rx="3"/>
+              </g>
+              <path d="M124 164h86M124 176h54" stroke="#d5f7e7" stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <!-- 오른쪽 모니터 -->
+            <g filter="url(#soft)">
+              <path d="M388 250h24l6 38h-36z" fill="#555a66"/>
+              <ellipse cx="400" cy="290" rx="44" ry="8" fill="#444853"/>
+              <path d="M304 140L504 128V264L304 258Z" fill="#101216" stroke="#555a66" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M314 149L494 139V253L314 249Z" fill="url(#screenP)"/>
+              <path d="M332 226L366 200L398 212L432 176L474 164" fill="none" stroke="#c08cff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g fill="#e4d0ff"><circle cx="366" cy="200" r="5"/><circle cx="432" cy="176" r="5"/><circle cx="474" cy="164" r="5"/></g>
+              <path d="M332 166h54M332 178h34" stroke="#e4d0ff" stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <!-- 키보드 -->
+            <g filter="url(#soft)">
+              <path d="M232 300H370L382 326H220Z" fill="#2a2d35"/>
+              <path d="M238 307H364M234 314H368M230 321H372" stroke="#8a90a0" stroke-width="3" stroke-dasharray="9 4"/>
+            </g>
+
+            <!-- 노트 -->
+            <g filter="url(#soft)">
+              <path d="M88 292L178 296L166 331L66 326Z" fill="#f1eee6"/>
+              <path d="M96 302l68 3M91 310l68 3M86 318l50 2" stroke="#9aa0ad" stroke-width="2"/>
+              <path d="M88 292L66 326" stroke="#14503c" stroke-width="6"/>
+            </g>
+
+            <!-- 펜 -->
+            <g filter="url(#soft)" stroke-linecap="round">
+              <path d="M424 324L482 300" stroke="#c08cff" stroke-width="8"/>
+              <path d="M482 300L492 296" stroke="#e8e9ee" stroke-width="4"/>
+              <path d="M430 319L448 312" stroke="#e4d0ff" stroke-width="2"/>
+            </g>
+
+            <!-- 머그컵 -->
+            <g filter="url(#soft)">
+              <path d="M506 282h30v30q0 9-15 9t-15-9z" fill="#2f7a5d"/>
+              <path d="M536 290q14 2 0 18" fill="none" stroke="#2f7a5d" stroke-width="5"/>
+              <ellipse cx="521" cy="282" rx="15" ry="5" fill="#17352a"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <figcaption><strong>그림의 의미 ·</strong> 두 개의 모니터는 사람과의 소통과 전략 기획을 함께 보는 시각을, 노트와 펜은 현장의 목소리를 기록하는 습관을 뜻합니다. 초록 네온은 성장, 보라 네온은 새로운 아이디어를 상징합니다.</figcaption>
+      <div class="motion-controls">
+        <button type="button" class="btn" id="motionToggle" hidden>움직임 멈춤</button>
+      </div>
+    </figure>
+  </section>
+
+  <section id="projects" class="wrap block">
+    <h2>프로젝트</h2>
+    <div class="grid">
+      <article class="card project">
+        <span class="tag">동아리 · 2025.03 – 2026.12</span>
+        <h3>AIESEC 동아리 활동</h3>
+        <p>인적자원부서에서 1년은 멤버로, 이후에는 부서장으로 활동했습니다.</p>
+        <button type="button" class="btn" data-dialog="project1" aria-haspopup="dialog">상세보기</button>
+      </article>
+      <article class="card project">
+        <span class="tag">포럼 스탭 · 2026.08 – 2026.11</span>
+        <h3>Youth Speak Forum 기획·운영</h3>
+        <p>마케팅부서 스탭으로 포럼 홍보와 운영 준비에 참여했습니다.</p>
+        <button type="button" class="btn" data-dialog="project2" aria-haspopup="dialog">상세보기</button>
+      </article>
+      <article class="card project">
+        <span class="tag">아르바이트 · 2025.09 – 2026.08</span>
+        <h3>깐부치킨 아르바이트 1년</h3>
+        <p>고객 응대와 매장 업무를 하며 책임감과 소통을 익혔습니다.</p>
+        <button type="button" class="btn" data-dialog="project3" aria-haspopup="dialog">상세보기</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap block">
+    <h2>역량</h2>
+    <div class="grid">
+      <div class="card"><h3>협업과 소통</h3><ul><li>팀 의견 경청과 조율</li><li>일정·진행 상황 공유</li><li>상황에 맞는 고객 응대</li></ul></div>
+      <div class="card"><h3>리더십</h3><ul><li>먼저 나서서 역할 맡기</li><li>팀원 참여 이끌기</li><li>맡은 일 끝까지 책임지기</li></ul></div>
+      <div class="card"><h3>전략 기획</h3><ul><li>목표 대상 설정</li><li>홍보 방향과 일정 기획</li><li>실행 우선순위 설정</li></ul></div>
+    </div>
+  </section>
+
+  <section id="activities" class="wrap block">
+    <h2>활동기록</h2>
+    <h3 class="year">2025</h3>
+    <ol class="timeline">
+        <li><time datetime="2025-03">2025.03 – 현재</time><strong>가톨릭대학교 경영학과 재학</strong><br>경영 전략, 마케팅, 서비스 운영에 관심</li>
+        <li><time datetime="2025-03">2025.03 – 2026.02 · 1년</time><strong>AIESEC 인적자원부서 멤버</strong><br>부원 모집과 적응 지원</li>
+        <li><time datetime="2025-09">2025.09 – 2026.08 · 1년</time><strong>깐부치킨 아르바이트</strong><br>1년간 고객 응대와 매장 업무 담당</li>
+    </ol>
+    <h3 class="year">2026</h3>
+    <ol class="timeline">
+        <li><time datetime="2026-03">2026.03 – 2026.12 · 10개월</time><strong>AIESEC 인적자원부서장</strong><br>부서 운영과 부원 참여 지원</li>
+        <li><time datetime="2026-08">2026.08 – 2026.11 · 4개월</time><strong>Youth Speak Forum 기획·스탭</strong><br>마케팅부서에서 홍보 기획과 포럼 운영 지원</li>
+    </ol>
+  </section>
+
+  <section id="contact" class="wrap block">
+    <h2>연락처</h2>
+    <div class="contact">
+      <p>궁금한 점은 이메일로 연락해 주세요.</p>
+      <a href="mailto:ggenepark@gmail.com">ggenepark@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="wrap">© 2026 박유진</p>
+</footer>
+
+<dialog id="project1" aria-labelledby="p1t">
+  <h3 id="p1t">AIESEC 동아리 활동</h3>
+  <p class="tag">2025.03 – 2026.12 · 인적자원부서</p>
+  <h4>인적자원부서 멤버 · 2025.03 – 2026.02</h4><ul><li>부원 모집과 적응 지원</li><li>부서 회의 참여와 일정 공유</li></ul>
+  <h4>인적자원부서장 · 2026.03 – 2026.12</h4><ul><li>부서 운영 계획 수립과 역할 분담</li><li>부원 의견 수렴과 참여 독려</li></ul>
+  <h4>배운 점</h4><p>멤버로서 협업을 익히고, 부서장으로서 팀원의 상황을 살피며 이끄는 책임감을 배웠습니다.</p>
+  <form method="dialog"><button class="btn">닫기</button></form>
+</dialog>
+<dialog id="project2" aria-labelledby="p2t">
+  <h3 id="p2t">Youth Speak Forum 기획·스탭</h3>
+  <p class="tag">2026.08 – 2026.11 · 마케팅부서</p>
+  <h4>활동 내용</h4><p>청년이 참여하는 포럼의 기획과 운영을 도왔습니다.</p>
+  <h4>맡은 일</h4><ul><li>포럼 홍보 방향 기획</li><li>홍보 콘텐츠 준비와 현장 운영 지원</li></ul>
+  <h4>배운 점</h4><p>알릴 대상을 먼저 정해야 메시지가 분명해진다는 점을 배웠습니다.</p>
+  <form method="dialog"><button class="btn">닫기</button></form>
+</dialog>
+<dialog id="project3" aria-labelledby="p3t">
+  <h3 id="p3t">깐부치킨 아르바이트</h3>
+  <p class="tag">2025.09 – 2026.08 · 1년</p>
+  <h4>활동 내용</h4><p>매장에서 1년 동안 근무했습니다.</p>
+  <h4>맡은 일</h4><ul><li>주문 접수와 고객 응대</li><li>매장 정리와 동료 업무 지원</li></ul>
+  <h4>배운 점</h4><p>바쁜 상황에서도 우선순위를 정하고 동료와 소통하는 법을 배웠습니다.</p>
+  <form method="dialog"><button class="btn">닫기</button></form>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 메뉴 ---------- */
+  var menuBtn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('menu');
+
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? '닫기' : '메뉴';
+  }
+  menuBtn.addEventListener('click', function () {
+    setMenu(!nav.classList.contains('open'));
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+
+  /* ---------- 상세보기 ---------- */
+  document.querySelectorAll('[data-dialog]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.getElementById(btn.dataset.dialog).showModal();
+    });
+  });
+  document.querySelectorAll('dialog').forEach(function (dialog) {
+    // 바깥 어두운 영역을 누르면 닫기
+    dialog.addEventListener('click', function (e) {
+      if (e.target !== dialog) return;
+      var r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    });
+  });
+
+  /* ---------- 작업실 움직임 ---------- */
+  var scene = document.querySelector('.scene-motion');
+  var toggle = document.getElementById('motionToggle');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  var PERIOD = 7000;   // 떠 있는 주기(ms)
+  var FLOAT = 5;       // 위아래 이동(px)
+  var MOUSE = 8;       // 마우스 따라 이동(px)
+  var TILT = 4;        // 최대 기울기(deg)
+  var SCROLL = 20;     // 스크롤 최대 상승(px)
+
+  var paused = false;
+  var frameId = null;
+  var lastTime = null;
+  var elapsed = 0;
+  var target = { x: 0, y: 0 };   // 마우스 위치(-1 ~ 1)
+  var current = { x: 0, y: 0 };
+  var lift = 0;
+
+  function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
+  function scrollTarget() { return -clamp(window.scrollY * 0.08, 0, SCROLL); }
+
+  function frame(time) {
+    var dt = lastTime === null ? 0 : Math.min(time - lastTime, 50);
+    lastTime = time;
+    elapsed += dt;
+
+    // 화면 주사율이 달라도 같은 속도로 따라가는 보간
+    var ease = 1 - Math.exp(-dt / 180);
+    current.x += (target.x - current.x) * ease;
+    current.y += (target.y - current.y) * ease;
+    lift += (scrollTarget() - lift) * ease;
+
+    var floatY = Math.sin(elapsed / PERIOD * Math.PI * 2) * FLOAT;
+    // 대각선 방향에서도 전체 기울기가 4도를 넘지 않게 제한
+    var length = Math.max(1, Math.hypot(current.x, current.y));
+    var rx = -current.y / length * TILT;
+    var ry = current.x / length * TILT;
+
+    scene.style.transform =
+      'translate3d(' + (current.x * MOUSE).toFixed(2) + 'px,' +
+      (floatY + lift + current.y * MOUSE * 0.5).toFixed(2) + 'px,0) ' +
+      'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+
+    frameId = requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    if (frameId !== null) cancelAnimationFrame(frameId);
+    frameId = null;
+    lastTime = null;   // 다시 시작할 때 위치가 튀지 않게 초기화
+  }
+
+  // 현재 상태에 따라 반복을 켜거나 끄는 단일 함수
+  function update() {
+    if (reduced.matches) {
+      stop();
+      scene.style.transform = 'none';
+      toggle.disabled = true;
+      toggle.textContent = '움직임 꺼짐 (시스템 설정)';
+      return;
+    }
+    toggle.disabled = false;
+    toggle.textContent = paused ? '움직임 재생' : '움직임 멈춤';
+    if (paused || document.hidden) stop();
+    else if (frameId === null) frameId = requestAnimationFrame(frame);
+  }
+
+  function resetPointer() { target.x = 0; target.y = 0; }
+
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || !finePointer.matches) { resetPointer(); return; }
+    target.x = clamp(e.clientX / window.innerWidth * 2 - 1, -1, 1);
+    target.y = clamp(e.clientY / window.innerHeight * 2 - 1, -1, 1);
+  }, { passive: true });
+  window.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse') resetPointer();
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', resetPointer);
+  window.addEventListener('blur', resetPointer);
+
+  toggle.addEventListener('click', function () {
+    paused = !paused;
+    update();
+  });
+  document.addEventListener('visibilitychange', update);
+  if (reduced.addEventListener) reduced.addEventListener('change', update);
+  else reduced.addListener(update);
+
+  toggle.hidden = false;
+  update();
+})();
+</script>
+</body>
+</html>
